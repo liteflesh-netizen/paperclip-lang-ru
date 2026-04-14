@@ -1,0 +1,606 @@
+# English to Russian Translation Template
+# Paperclip UI Language Pack
+#
+# Format: "English text" -> "Russian translation"
+#
+# Please translate each English string to Russian.
+# Keep the same format with quotes.
+
+# Navigation
+"Home" ->
+"Issues" ->
+"Create" ->
+"Agents" ->
+"Inbox" ->
+"Routines" ->
+"Settings" ->
+"Dashboard" ->
+"Projects" ->
+"Goals" ->
+"Activity" ->
+"Org" ->
+"Skills" ->
+"Costs" ->
+"Approvals" ->
+"Design Guide" ->
+"Plugin Manager" ->
+"API Keys" ->
+"Members" ->
+"Billing" ->
+"Security" ->
+"Notifications" ->
+"Appearance" ->
+"Profile" ->
+"Account" ->
+"Organization" ->
+"Team" ->
+"Workspace" ->
+"Instance" ->
+"Integrations" ->
+"Overview" ->
+"Finance" ->
+"Budget" ->
+"Budgets" ->
+"Reports" ->
+"Logs" ->
+
+# Common actions
+"Save" ->
+"Cancel" ->
+"Delete" ->
+"Edit" ->
+"Submit" ->
+"Confirm" ->
+"Close" ->
+"Back" ->
+"Next" ->
+"Previous" ->
+"Search" ->
+"Filter" ->
+"Export" ->
+"Import" ->
+"Refresh" ->
+"Add" ->
+"Remove" ->
+"Update" ->
+"Apply" ->
+"Reset" ->
+"Copy" ->
+"View" ->
+"Open" ->
+"New" ->
+"Sort" ->
+"More" ->
+"Download" ->
+"Upload" ->
+"Pin" ->
+"Dismiss" ->
+"Install" ->
+"Uninstall" ->
+"Approve" ->
+"Reject" ->
+"Claim" ->
+"Restart" ->
+"Select" ->
+"Invite" ->
+"Share" ->
+"Assign" ->
+"Resolve" ->
+"Archive" ->
+"Duplicate" ->
+"Move" ->
+"Link" ->
+"Unlink" ->
+"Attach" ->
+"Detach" ->
+"Enable" ->
+"Disable" ->
+"Connect" ->
+"Disconnect" ->
+"Upgrade" ->
+"Expand" ->
+"Collapse" ->
+"Retry" ->
+
+# Status / feedback
+"Loading" ->
+"Saving" ->
+"Saved" ->
+"Copied!" ->
+"Copy failed" ->
+"Error" ->
+"Success" ->
+"Warning" ->
+"Info" ->
+"Live" ->
+"Ready" ->
+"Ready to launch" ->
+"Checking health..." ->
+"Passed" ->
+"Resolved" ->
+"Up to date" ->
+"Out of date" ->
+"Uploading logo..." ->
+"Not set." ->
+"Unknown" ->
+"None" ->
+"Auto" ->
+"Beta" ->
+"True" ->
+"False" ->
+
+# Priority
+"Critical" ->
+"High" ->
+"Medium" ->
+"Low" ->
+"No priority" ->
+
+# Issue / project status
+"Backlog" ->
+"Planned" ->
+"In Progress" ->
+"In Review" ->
+"Completed" ->
+"Cancelled" ->
+"Done" ->
+"Todo" ->
+"Closed" ->
+"Not installed" ->
+
+# Agent / routine states
+"Running" ->
+"Paused" ->
+"Failed" ->
+"Pending" ->
+"Queued" ->
+"Idle" ->
+"Active" ->
+"Stopped" ->
+"Started" ->
+"Restart Required" ->
+"Observed" ->
+"Cleanup" ->
+
+# Routine page
+"Create routine" ->
+"New routine" ->
+"Run now" ->
+"Resume" ->
+"Pause" ->
+"Stop" ->
+"Run" ->
+"Routine title" ->
+"Add instructions..." ->
+"No recent agent runs." ->
+"Enabled" ->
+"Disabled" ->
+"Last run" ->
+"Next run" ->
+"Never" ->
+"Schedule" ->
+"Concurrency" ->
+"Max concurrent runs" ->
+"Timeout (sec)" ->
+"Cooldown (sec)" ->
+"Interrupt grace period (sec)" ->
+"Advanced Run Policy" ->
+"Concurrency policy" ->
+"If a run is already active, keep just one follow-up run queued." ->
+"Queue every trigger occurrence, even if the routine is already running." ->
+"Drop new trigger occurrences while a run is still active." ->
+
+# Table headers
+"Name" ->
+"Title" ->
+"Status" ->
+"Project" ->
+"Agent" ->
+"Assignee" ->
+"Priority" ->
+"Created" ->
+"Updated" ->
+"Due date" ->
+"Target date" ->
+"Target Date" ->
+"Label" ->
+"Labels" ->
+"Author" ->
+"Version" ->
+"Type" ->
+"Source" ->
+"Owner" ->
+"Role" ->
+"Scope" ->
+"Level" ->
+"Kind" ->
+"Key" ->
+"Date" ->
+"Total" ->
+"Cost" ->
+"Net" ->
+"Summary" ->
+"Result" ->
+"Mode" ->
+"Model" ->
+"Metric" ->
+"Period" ->
+"Adapter" ->
+"Branch" ->
+"Repo" ->
+"Session" ->
+"Uptime" ->
+
+# Settings
+"General" ->
+"Keyboard shortcuts" ->
+"Censor username in logs" ->
+"Plugins" ->
+"Default model" ->
+"Environment variables" ->
+"Permissions" ->
+"Config" ->
+"Revision history" ->
+"No configuration revisions yet." ->
+"No active API keys." ->
+"Sharing is currently disabled." ->
+"AI feedback sharing" ->
+"Signing mode" ->
+"Toggle keyboard shortcuts" ->
+"Toggle username log censoring" ->
+"Toggle isolated workspaces experimental setting" ->
+"Toggle guarded dev-server auto-restart" ->
+
+# Inbox
+"All" ->
+"Unread" ->
+"Mark as read" ->
+"Mark all as read" ->
+"Dismiss from inbox" ->
+"Dismiss notification" ->
+
+# Issues
+"New issue" ->
+"Issue title" ->
+"No assignee" ->
+"No labels" ->
+"No project" ->
+"Linked issues" ->
+"Sub-issues" ->
+"Source issue" ->
+"Other linked issues" ->
+"My recent issues" ->
+"Board view" ->
+"List view" ->
+"Assign Task" ->
+"Attach image" ->
+"Leave a comment..." ->
+"Write something..." ->
+"Comments" ->
+"No sub-issues." ->
+"No timeline entries yet." ->
+"No linked projects." ->
+
+# Projects
+"New project" ->
+"Change project color" ->
+"New issues default to isolated checkout" ->
+
+# Goals
+"New goal" ->
+"Goal title" ->
+"Parent Goal" ->
+"No goals." ->
+"No sub-goals." ->
+
+# Agents
+"New agent" ->
+"Agent name" ->
+"Give it something to do" ->
+"Describe what this agent should do..." ->
+"Active Agents" ->
+"No agents attached" ->
+"Agent heartbeat" ->
+"Heartbeats" ->
+"Wake now" ->
+"Wake on demand" ->
+"Full agent config" ->
+"Thinking effort" ->
+"Use manual model" ->
+"Default (pill) variant" ->
+
+# Workspace / Execution
+"Execution workspace" ->
+"Execution workspace name" ->
+"Execution workspaces help" ->
+"Working directory" ->
+"Working dir" ->
+"Local folder" ->
+"Local path" ->
+"Remote workspace ref" ->
+"Git worktree" ->
+"Worktree" ->
+"Branch name" ->
+"Branch template" ->
+"Repo URL" ->
+"Base ref" ->
+"Default ref" ->
+"Repo root" ->
+"Choose an existing workspace" ->
+"Inherit project workspace runtime config" ->
+"Clear local folder" ->
+"Clear repo" ->
+"Scan project workspaces for skills" ->
+"Rename on conflict" ->
+"Replace existing" ->
+"Skip on conflict" ->
+"Collision strategy" ->
+
+# Plugins
+"Plugin ID" ->
+"Plugin Key" ->
+"Plugin error" ->
+"No plugins installed" ->
+"Uninstall Plugin" ->
+"Plugins are alpha." ->
+"Health checks run once the plugin is ready." ->
+"No worker process registered." ->
+"No job runs recorded yet." ->
+"No webhook deliveries recorded yet." ->
+"No log events." ->
+"No special permissions requested." ->
+"Last error" ->
+"Last Crash" ->
+"Last Heartbeat" ->
+"Last used" ->
+"Lifecycle" ->
+
+# Budget / Finance / Costs
+"Cost Summary" ->
+"Monthly Cost" ->
+"Month Spend" ->
+"Total cost" ->
+"Period spend" ->
+"Inference spend" ->
+"Credits" ->
+"Debits" ->
+"Remaining" ->
+"Overhead" ->
+"Last 14 days" ->
+"This week" ->
+"No cost data yet." ->
+"No cost events yet." ->
+"No cost events in this period." ->
+"No billable events in this period." ->
+"No finance events yet." ->
+"No finance events in this period." ->
+"No project-attributed run costs yet." ->
+"Debit minus credit for the selected period" ->
+"Estimated debits that are not yet invoice-authoritative" ->
+"Recent financial events" ->
+"Top-ups, fees, credits, commitments, and other non-request charges." ->
+"Refunds, offsets, and credit returns" ->
+"Account-level charges grouped by event kind." ->
+"Account-level financial events grouped by who charged or credited them." ->
+"What each agent consumed in the selected period." ->
+"Select a start and end date to load data." ->
+
+# Empty states
+"No results" ->
+"No results found." ->
+"No items" ->
+"No activity yet." ->
+"No runs yet" ->
+"No triggers configured yet." ->
+"No tasks yet." ->
+"No unsaved changes." ->
+"No value" ->
+"No default" ->
+"No persisted log lines." ->
+"No workspace operations have been recorded yet." ->
+"No non-default workspace activity yet." ->
+"No revisions yet" ->
+"No issues are currently linked to this execution workspace." ->
+"No companies" ->
+"No icons match" ->
+
+# Approvals
+"Approval confirmed" ->
+"Approval not found." ->
+"Approval status" ->
+"Approve Paperclip CLI access" ->
+"Budget override approvals awaiting board action" ->
+"Board ownership claimed" ->
+"Claim challenge unavailable" ->
+"Join request submitted" ->
+"Join requests" ->
+"Requested access" ->
+"Requested by" ->
+"Requested company" ->
+"Requested skills missing from the company library" ->
+"Require board approval for new hires" ->
+
+# Log viewer / Debug
+"Log Viewer" ->
+"Scroll to bottom" ->
+"Full error output" ->
+"Failure details" ->
+"Git status" ->
+"Dirty tracked files" ->
+"Untracked files" ->
+"Ahead / behind" ->
+"Connectivity diagnostics" ->
+
+# Documents
+"New document" ->
+"Document actions" ->
+"Document key" ->
+"Documents" ->
+"Files" ->
+"Attachments" ->
+"Upload attachment" ->
+
+# Skills
+"Skills applied" ->
+"Selected skills" ->
+"Company skills" ->
+"Skill name" ->
+
+# Companies / Org
+"Companies" ->
+"Company" ->
+"Company name" ->
+"New company name" ->
+"Sign in / Create account" ->
+"What is this company trying to achieve?" ->
+"Select a company to view this page." ->
+
+# Common UI labels
+"Optional" ->
+"Required" ->
+"Show properties" ->
+"Go home" ->
+"About" ->
+"Help" ->
+"Documentation" ->
+"Examples" ->
+"Output" ->
+"Input" ->
+"Variables" ->
+"Environment" ->
+"Context" ->
+"Target" ->
+"For" ->
+"By" ->
+"Source type" ->
+"Adapter type" ->
+"Invocation" ->
+"Tokens" ->
+"Output tokens" ->
+"Action" ->
+"Command" ->
+"Secret" ->
+"Providers" ->
+"Provider ref" ->
+"Remote provider" ->
+"Catch-up" ->
+"Replay window (seconds)" ->
+"Visibility" ->
+"Shared workspace key" ->
+"One-time claim secret (save now)" ->
+"Store value as secret and replace with reference" ->
+"Select secret..." ->
+"Always allow" ->
+"Don't allow" ->
+"Choose frequency..." ->
+"Choose a value" ->
+"Select an option" ->
+"Select status" ->
+"Select a file to inspect." ->
+"Specify path manually" ->
+"Type a command or search..." ->
+"Paste path, GitHub URL, or skills.sh command" ->
+"Enter a valid non-negative dollar amount." ->
+"Short description" ->
+"Markdown body" ->
+"Prompt" ->
+"Prompt Template" ->
+"Bootstrap prompt (legacy)" ->
+"Optional initial setup prompt for the first run" ->
+"Optional company description" ->
+"New label" ->
+"Group" ->
+"Individual" ->
+
+# Time / Scheduler
+"Scheduler Heartbeats" ->
+"Agent heartbeats blocked by budget" ->
+"Agent paused by budget" ->
+"Auto-restart will trigger when the instance is idle" ->
+"Heartbeat on interval" ->
+
+# Lifecycle / Install
+"npm Package Name" ->
+"Install Plugin" ->
+"Enter the npm package name of the plugin you wish to install." ->
+"Installing..." ->
+"Plugin installed successfully" ->
+"Failed to install plugin" ->
+"Plugin uninstalled successfully" ->
+"Failed to uninstall plugin" ->
+"The plugin runtime and API surface are still changing. Expect breaking changes while this feature settles." ->
+
+# Misc UI
+"Keyboard Shortcuts" ->
+"Quick filters" ->
+"Needs action" ->
+"Recent operations" ->
+"Linked objects" ->
+"Attached runtime services" ->
+"Attached services" ->
+"No linked issues" ->
+"No linked objects" ->
+"Current state" ->
+"Configuration" ->
+"Provisioning" ->
+"Teardown" ->
+"Setup command" ->
+"Teardown command" ->
+"Cleanup command" ->
+"Cleanup actions" ->
+"Provision command" ->
+"Extra args (comma-separated)" ->
+"Enable Chrome (--chrome)" ->
+"Enable isolated issue checkouts" ->
+"Concrete location" ->
+"Paths and refs" ->
+"Derived from" ->
+"Parent" ->
+"Depth" ->
+"Codebase" ->
+"Codebase help" ->
+"Bootstrap complete" ->
+"Manual debug" ->
+"Find the folder in File Explorer." ->
+"Find the folder in Finder." ->
+"Paste the result into the path input." ->
+"How to get a full path" ->
+"Terminal fallback (macOS/Linux)" ->
+"Windows (File Explorer)" ->
+"Paperclip-managed folder." ->
+"Fit chart to screen" ->
+"Fit to screen" ->
+"Zoom in" ->
+"Zoom out" ->
+"Component Coverage" ->
+"Mobile navigation" ->
+"Sidebar" ->
+"Sidebar nav items" ->
+"Log/code text — font-mono text-xs" ->
+"Permissions & Configuration" ->
+"Keep policy controls secondary to the work definition." ->
+"Scroll Area" ->
+"Popover" ->
+"Sheet" ->
+"Command (CMDK)" ->
+"Collapsible" ->
+"Tabs" ->
+"Badges" ->
+"Buttons" ->
+"Cards" ->
+"Colors" ->
+"Typography" ->
+"Skeletons" ->
+"Tooltips" ->
+"Avatars" ->
+"Separator" ->
+"Sizes" ->
+"Variants" ->
+"Icons" ->
+"Extra Small" ->
+"Small" ->
+"Large" ->
+"Form Elements" ->
+"Textarea" ->
+"Default input" ->
+"Breadcrumb" ->

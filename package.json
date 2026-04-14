@@ -1,19 +1,18 @@
 {
-  "name": "paperclip-lang",
-  "version": "1.0.4",
-  "description": "Multi-language UI support for Paperclip",
+  "name": "@pingstray/paperclip-lang-ru",
+  "version": "1.0.23",
+  "description": "Russian language pack for Paperclip UI",
   "type": "module",
   "author": {
-    "name": "hinet",
-    "email": "63603636@qq.com"
+    "name": "liteflesh-netizen"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/hinet/paperclip-lang"
+    "url": "https://github.com/liteflesh-netizen/paperclip-lang-ru"
   },
-  "homepage": "https://github.com/hinet/paperclip-lang#readme",
+  "homepage": "https://github.com/liteflesh-netizen/paperclip-lang-ru#readme",
   "bugs": {
-    "url": "https://github.com/hinet/paperclip-lang/issues"
+    "url": "https://github.com/liteflesh-netizen/paperclip-lang-ru/issues"
   },
   "license": "MIT",
   "files": [

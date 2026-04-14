@@ -1,211 +1,185 @@
-# paperclip-lang
+# paperclip-lang-ru
 
-为 [Paperclip](https://github.com/paperclipai/paperclip) 提供多语言界面支持的插件。无需修改 Paperclip 源码，通过插件系统安装即可切换界面语言。
+Русский языковой пакет для [Paperclip](https://github.com/paperclipai/paperclip). Позволяет переключить интерфейс на русский язык без изменения исходного кода Paperclip.
 
-**当前支持语言：**
+**Поддерживаемые языки:**
 
-- 🇺🇸 English（默认）
-- 🇨🇳 中文（简体）
-
----
-
-## 工作原理
-
-插件通过 Paperclip 的 `globalToolbarButton` 插槽挂载，在界面顶部工具栏注入语言选择器。选择非英文语言后，插件使用 `MutationObserver` 监听 DOM 变化，将英文文本节点实时替换为对应语言的翻译内容，无需修改宿主程序的任何文件。
-
-**构建产物完全自包含：**
-
-- Worker（`dist/worker.js`）由 esbuild 打包，SDK 已内联，安装后无需额外依赖
-- UI（`dist/ui/index.js`）由 esbuild 打包为单文件，`react` 由 Paperclip 宿主在运行时提供
+- 🇷🇺 Русский
+- 🇺🇸 English (по умолчанию)
 
 ---
 
-## 安装
+## Как работает
 
-### 方式一：从 npm 安装（推荐）
+Плагин монтируется через слот `globalToolbarButton` и добавляет в верхнюю панель инструментов выпадающий список выбора языка. После выбора русского языка плагин использует `MutationObserver` для отслеживания изменений в DOM и заменяет текстовые узлы с английским текстом на русские эквиваленты.
 
-在 Paperclip 界面中：
+**Особенности:**
+- Перевод текста и атрибутов (`placeholder`, `aria-label`, `title`, `alt`)
+- Перевод динамически создаваемого контента
+- Сохранение языковых предпочтений в `localStorage`
+- Работает с ANY страницей Paperclip (Dashboard, Issues, Routines, Goals, Settings, Onboarding и т.д.)
 
-1. 进入 **Instance Settings → Plugins**
-2. 点击 **Install Plugin**
-3. 输入包名：
+---
+
+## Установка
+
+### Через Plugin Manager (рекомендуется)
+
+1. Откройте Paperclip → **Instance Settings → Plugins**
+2. Нажмите **Install Plugin**
+3. Введите:
 
 ```
-paperclip-lang
+@pingstray/paperclip-lang-ru
 ```
 
-4. 点击 **Install**，等待安装完成
+4. Нажмите **Install**, дождитесь завершения
+5. Переключите язык на **Русский** в появившемся меню
 
-### 方式二：从源码构建
+### Сборка из исходников (Windows)
 
-**前置要求：** Node.js 18+、pnpm、Paperclip 源码仓库
+**Требования:** Node.js 18+, pnpm
 
 ```bash
-# 将本项目放入 Paperclip 的 packages/plugins/ 目录
-cd /path/to/paperclip/packages/plugins
-git clone https://github.com/hinet/paperclip-lang.git paperclip-lang
+# Клонировать в папку с плагинами Paperclip
+cd <путь-к-paperclip>/packages/plugins
+git clone https://github.com/liteflesh-netizen/paperclip-lang-ru.git
 
-# 回到项目根目录安装依赖
-cd ../..
+# Установить зависимости
+cd paperclip-lang-ru
 pnpm install
 
-# 构建插件
-pnpm --filter paperclip-lang build
-```
-
-构建完成后，同样在 **Instance Settings → Plugins → Install Plugin** 中输入包名 `paperclip-lang` 安装（此时 npm 会从本地 node_modules 解析）。
-
----
-
-## 使用方法
-
-### 切换语言（工具栏）
-
-安装成功后，页面顶部工具栏会出现语言选择下拉框：
-
-```
-🇺🇸 English  ▾
-```
-
-点击展开，选择目标语言，页面将自动刷新并应用翻译。
-
-### 切换语言（设置页）
-
-1. 进入 **Instance Settings → Plugins**
-2. 找到 **Language Pack**，点击进入设置
-3. 从列表中选择语言，点击 **Save & Reload**
-
-语言偏好保存在浏览器 `localStorage` 中，刷新页面后自动恢复，无需重复设置。
-
----
-
-## 添加新语言
-
-### 步骤 1：在语言注册表中添加条目
-
-编辑 `src/ui/locales/registry.ts`：
-
-```typescript
-export const LOCALES: LocaleEntry[] = [
-  { code: "en",    nativeName: "English",     englishName: "English",              flag: "🇺🇸" },
-  { code: "zh-CN", nativeName: "中文（简体）", englishName: "Chinese (Simplified)", flag: "🇨🇳" },
-  // 新增：
-  { code: "ja",    nativeName: "日本語",       englishName: "Japanese",             flag: "🇯🇵" },
-];
-```
-
-### 步骤 2：创建翻译词典文件
-
-新建 `src/ui/locales/ja.ts`：
-
-```typescript
-export const jaJP: Record<string, string> = {
-  "Home": "ホーム",
-  "Issues": "課題",
-  "Create": "作成",
-  // ... 更多翻译
-};
-```
-
-### 步骤 3：注册到翻译映射表
-
-编辑 `src/ui/translations.ts`：
-
-```typescript
-import { zhCN } from "./locales/zh-CN.js";
-import { jaJP } from "./locales/ja.js";  // 新增
-
-export const LOCALE_DICTS: Record<string, Record<string, string>> = {
-  "zh-CN": zhCN,
-  "ja":    jaJP,  // 新增
-};
-```
-
-### 步骤 4：重新构建并发布
-
-```bash
-pnpm build
-npm publish
-```
-
----
-
-## 翻译词典说明
-
-词典文件（如 `src/ui/locales/zh-CN.ts`）是一个键值对对象：
-
-- **键（Key）**：DOM 文本节点的精确内容（区分大小写，去除首尾空格）
-- **值（Value）**：对应的翻译文本
-
-```typescript
-export const zhCN: Record<string, string> = {
-  "Save": "保存",
-  "Cancel": "取消",
-  "In Progress": "进行中",
-  // ...
-};
-```
-
-> **注意：** 键必须与界面中实际渲染的文本完全一致。如果某个翻译不生效，请在浏览器开发者工具中检查对应元素的文本节点内容。
-
----
-
-## 已知限制
-
-| 限制 | 说明 |
-|------|------|
-| 动态内容轻微闪烁 | 动态渲染的内容（如弹窗、下拉菜单）会先短暂显示英文再替换为译文 |
-| 版本兼容性 | Paperclip 界面更新后，新增文本需手动添加到词典中 |
-| 浏览器存储 | 语言偏好存储于 `localStorage`，清除浏览器数据后需重新设置 |
-| 图片/图标文字 | 嵌入图片或 SVG 内的文字无法被替换 |
-
----
-
-## 开发
-
-```bash
-# 完整构建（tsc 类型检查 + esbuild 打包 worker 和 UI）
+# Собрать плагин
 pnpm build
 
-# 类型检查
+# Установить через Plugin Manager (шаг 2-4 выше)
+```
+
+---
+
+## Использование
+
+### Переключение языка (панель инструментов)
+
+После установки в верхней панели появится кнопка выбора языка:
+
+```
+🇷🇺 Русский ▾
+```
+
+Нажмите → выберите язык → страница автоматически обновится с переводом.
+
+### Переключение языка (страница настроек)
+
+1. **Instance Settings → Plugins**
+2. Найдите **Language Pack** → нажмите
+3. Выберите язык → **Save & Reload**
+
+---
+
+## Что переведено
+
+- [x] Dashboard (дашборд)
+- [x] Goals (цели)
+- [x] Issues (задачи)
+- [x] Routines + Recent Runs (рутины + недавние запуски)
+- [x] Inbox / Mine / All (входящие)
+- [x] Agents (агенты)
+- [x] Company Settings (настройки компании)
+- [x] Instance Settings / Experimental (настройки инстанса)
+- [x] Onboarding (включая примеры полей)
+- [x] Finance / Costs (финансы / расходы)
+- [x] Org Chart (орг. структура)
+- [x] Adapter environment check (проверка адаптера)
+- [x] Plugin Manager (установка / удаление плагинов)
+- [x] UI атрибуты: placeholder, aria-label, title, alt
+
+**700+ строк перевода**
+
+---
+
+## Известные ограничения
+
+| Ограничение | Описание |
+|-------------|----------|
+| Динамический контент | Всплывающие окна и меню могут кратковременно показывать английский текст |
+| Обновления Paperclip | Новые строки интерфейса нужно добавлять вручную в словарь перевода |
+| localStorage | Очистка браузера сбрасывает языковые настройки |
+| Текст в изображениях | Текст внутри картинок/SVG не заменяется |
+
+---
+
+## Решённые проблемы
+
+### Windows: плагин не запускался из-за ESM-путей
+
+**Проблема:** Worker плагина не стартовал на Windows — происходила ошибка загрузки ESM-модуля.
+
+**Причины и решения:**
+
+**1. Windows ESM-путm:** Абсолютные Windows-пути вида `D:\path\to\worker.js` не являются валидными ESM-спецификаторами.
+*Решение:* Обёртка `plugin-worker-wrapper.mjs` преобразует пути в `file:///D:/path/to/worker.js`.
+
+**2. Проверка argv в worker:** Функция `runWorker` проверяет `process.argv[1]`, чтобы определить, является ли модуль точкой входа. При импорте через обёртку эта проверка всегда возвращает `undefined`.
+*Решение:* Обёртка напрямую вызывает `startWorkerRpcHost` из SDK, обходя проверку `argv`.
+
+**3. Резолвинг SDK:** Обёртка не могла резолвить `@paperclipai/plugin-sdk` через npm.
+*Решение:* Используется прямой путь к SDK в файловой системе.
+
+**Изменённые файлы в paperclip-local:**
+- `server/src/services/plugin-worker-manager.ts` — `spawnProcess` использует обёртку на Windows
+- `scripts/plugin-worker-wrapper.mjs` — загружает worker и вызывает `startWorkerRpcHost` напрямую
+
+---
+
+## Разработка
+
+```bash
+# Сборка (tsc + esbuild)
+pnpm build
+
+# Проверка типов
 pnpm typecheck
 
-# 清理构建产物
+# Очистка
 pnpm clean
 ```
 
-**构建流程说明：**
+**Процесс сборки:**
 
-| 步骤 | 工具 | 输出 |
-|------|------|------|
-| 1. 编译 manifest 和类型声明 | `tsc` | `dist/manifest.js`、`dist/*.d.ts` |
-| 2. 打包 worker（含 SDK） | `esbuild` | `dist/worker.js`（自包含，234kb） |
-| 3. 打包 UI（react 为 external） | `esbuild` | `dist/ui/index.js`（单文件，13kb） |
+| Шаг | Утилита | Результат |
+|-----|---------|-----------|
+| 1. Компиляция manifest | `tsc` | `dist/manifest.js`, `dist/*.d.ts` |
+| 2. Упаковка worker | `esbuild` | `dist/worker.js` (~240kb, автономный) |
+| 3. Упаковка UI | `esbuild` | `dist/ui/index.js` (~150kb) |
+
+**Важно для Windows:** Worker-плагин загружается через обёртку `plugin-worker-wrapper.mjs`, которая корректно преобразует Windows-пути в `file://` URL для ESM. Эта обёртка находится в `paperclip-local/scripts/` и автоматически используется при старте worker-процесса.
 
 ---
 
-## 项目结构
+## Структура проекта
 
 ```
-paperclip-lang/
+paperclip-lang-ru/
 ├── package.json
 ├── tsconfig.json
+├── README.md
 ├── scripts/
-│   ├── build-worker.mjs     # esbuild：打包 worker（含 SDK）
-│   └── build-ui.mjs         # esbuild：打包 UI（react 为 external）
+│   ├── build-worker.mjs     # esbuild worker
+│   └── build-ui.mjs         # esbuild UI
 └── src/
-    ├── manifest.ts          # 插件声明（ID、版本、插槽配置）
-    ├── worker.ts            # Worker 端（服务端插件逻辑）
-    ├── index.ts             # 包导出入口
+    ├── manifest.ts          # Объявление плагина
+    ├── worker.ts            # Worker (логика плагина)
+    ├── index.ts             # Экспорт пакета
     └── ui/
-        ├── index.tsx        # UI 组件导出
-        ├── LangSwitcher.tsx     # 工具栏语言选择器 + DOM 注入逻辑
-        ├── LangSettingsPage.tsx # 插件设置页
-        ├── domTranslator.ts     # MutationObserver 文本替换引擎
-        ├── translations.ts      # 语言代码 → 词典映射
+        ├── index.tsx        # UI компоненты
+        ├── LangSwitcher.tsx     # Переключатель языка
+        ├── LangSettingsPage.tsx # Страница настроек
+        ├── domTranslator.ts     # MutationObserver движок
+        ├── translations.ts      # Код языка → словарь
         └── locales/
-            ├── registry.ts  # 语言注册表
-            └── zh-CN.ts     # 简体中文翻译词典
+            ├── registry.ts  # Регистрация языков
+            └── ru.ts       # Русский словарь (700+ ключей)
 ```
 
 ---
@@ -216,10 +190,8 @@ MIT
 
 ---
 
-## 作者
+## Авторы
 
-**hinet** — [63603636@qq.com](mailto:63603636@qq.com)
+**liteflesh-netizen** — [GitHub](https://github.com/liteflesh-netizen/paperclip-lang-ru)
 
-项目地址：[https://github.com/hinet/paperclip-lang](https://github.com/hinet/paperclip-lang)
-
-如有问题或建议，欢迎提交 [Issue](https://github.com/hinet/paperclip-lang/issues)。
+Страница проекта: [https://github.com/liteflesh-netizen/paperclip-lang-ru](https://github.com/liteflesh-netizen/paperclip-lang-ru)

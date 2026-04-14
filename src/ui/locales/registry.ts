@@ -30,6 +30,12 @@ export const LOCALES: LocaleEntry[] = [
     englishName: "Chinese (Simplified)",
     flag: "🇨🇳",
   },
+  {
+    code: "ru",
+    nativeName: "Русский",
+    englishName: "Russian",
+    flag: "🇷🇺",
+  },
   // Future languages — uncomment and add a matching locale file:
   // { code: "ja", nativeName: "日本語", englishName: "Japanese", flag: "🇯🇵" },
   // { code: "ko", nativeName: "한국어", englishName: "Korean", flag: "🇰🇷" },
